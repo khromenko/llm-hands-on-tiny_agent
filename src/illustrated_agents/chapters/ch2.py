@@ -1,5 +1,6 @@
 import json
 import urllib.request
+from rich import print
 
 from dataclasses import dataclass
 
@@ -53,6 +54,8 @@ class LLM:
         if self.temperature is not None:
             body["temperature"] = self.temperature
 
+        print('payload:', json.dumps(body))
+
         # POST to the OpenAI-compatible /chat/completions endpoint
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
@@ -64,6 +67,8 @@ class LLM:
         )
         with urllib.request.urlopen(request) as response:
             data = json.loads(response.read())
+
+        print('result:', data)
 
         # Extract message, tool_call, and metadata
         message = data["choices"][0]["message"]
@@ -83,6 +88,9 @@ class LLM:
             tool_call=tool_call,
             metadata=metadata,
         )
+
+    def __repr__(self) -> str:
+        return f'LLM: model = {self.model}, think = {self.think}, temperature = {self.temperature}'
 
 
 @dataclass

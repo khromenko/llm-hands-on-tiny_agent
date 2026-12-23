@@ -1,17 +1,17 @@
 from dotenv import load_dotenv
 import os
 
-def get_no_reasoning_ollama_model():   
+def get_no_reasoning_gemma3_ollama_model():   
     load_dotenv(override=True)
-    NO_REASON_MODEL_ID = os.getenv('OLLAMA_MODEL_NO_REASON_ID', '')
-    return NO_REASON_MODEL_ID
+    OLLAMA_MODEL_NO_REASON_GEMMA3_ID = os.getenv('OLLAMA_MODEL_NO_REASON_GEMMA3_ID', '')
+    return OLLAMA_MODEL_NO_REASON_GEMMA3_ID
 
-def get_reasoning_ollama_model():
+def get_reasoning_qwen3_ollama_model():
     load_dotenv(override=True)
-    REASON_MODEL_ID = os.getenv('OLLAMA_MODEL_REASON_ID', '')
-    return REASON_MODEL_ID
+    OLLAMA_MODEL_REASON_QWEN3_ID = os.getenv('OLLAMA_MODEL_REASON_QWEN3_ID', '')
+    return OLLAMA_MODEL_REASON_QWEN3_ID
 
-def get_embeddings_ollama_model():
+def get_embeddings_gemma_ollama_model():
     load_dotenv(override=True)
-    EMDEDDINGS_MODEL_ID = os.getenv('OLLAMA_MODEL_EMBEDDINGS', '')
-    return EMDEDDINGS_MODEL_ID
+    OLLAMA_MODEL_EMBEDDINGS = os.getenv('OLLAMA_MODEL_EMBEDDINGS', '')
+    return OLLAMA_MODEL_EMBEDDINGS

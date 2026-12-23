@@ -15,12 +15,16 @@ def read_markdown(path: str) -> str:
     Args:
         path (str): The path to the markdown file.
     """
+    
+    #print('@tool: invoke read_markdown() - path:', path)
+
     with urllib.request.urlopen(path) as response:
         return response.read().decode()
 
 
 # Run the server
 def main():
+    #print('start server')
     server.run(transport="stdio")
 
 

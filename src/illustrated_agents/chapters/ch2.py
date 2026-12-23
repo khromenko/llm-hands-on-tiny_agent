@@ -65,8 +65,12 @@ class LLM:
                 "Authorization": f"Bearer {self.api_key}",
             },
         )
-        with urllib.request.urlopen(request) as response:
-            data = json.loads(response.read())
+        try:
+            with urllib.request.urlopen(request) as response:
+                data = json.loads(response.read())
+        except Exception as e:
+            print(e)
+            raise e
 
         print('result:', data)
 

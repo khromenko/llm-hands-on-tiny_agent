@@ -17,6 +17,7 @@ license-files = ["LICENSE"]
 
 dependencies = [
     "dotenv>=0.9.9",
+    "httpx>=0.29.0",
     "nest-asyncio>=1.6.0",
 ]
 

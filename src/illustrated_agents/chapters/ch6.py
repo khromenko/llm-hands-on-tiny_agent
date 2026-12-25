@@ -199,9 +199,15 @@ class TinyAgent:
     def _step(self) -> str | None:
         """Perform a single step."""
         # THOUGHT: Generate response and add to memory
-        response = self.llm.generate(
-            self.memory.get_messages(), tools=self.tools.schemas
-        )
+        try:
+            response = self.llm.generate(
+                self.memory.get_messages(), tools=self.tools.schemas
+            )
+        except Exception as e:
+            print(e)
+            raise e
+
+
         self.memory.add(
             "assistant", response.content, tool_call=response.tool_call
         )

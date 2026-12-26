@@ -15,6 +15,18 @@ Through the visually educational nature of this book and with **more than 300 cu
 <br>
 
 
+## Локальный прогон (этот форк)
+
+Это форк учебного репозитория книги **An Illustrated Guide to AI Agents** ([Maarten Grootendorst](https://www.linkedin.com/in/mgrootendorst/), [Jay Alammar](https://www.linkedin.com/in/jalammar/)). Все 10 глав пройдены локально, на своих моделях, заданных в `.env` (образец — `.env_template`):
+
+- **reasoning-модель** — `qwen3.5:4b` (Ollama), **модель без reasoning** — `gemma3:4b` (Ollama), **эмбеддинги для RAG** — `embeddinggemma-2` (Ollama);
+- в `.env` также подключены **GigaChat** (в главе 7 используется как LLM-судья) и **DeepSeek** — их можно подставить вместо локальных моделей для сравнения провайдеров и экспериментов; в ноутбуках глав по умолчанию не задействованы;
+- проверка подключения локальной Ollama, GigaChat и DeepSeek — в `LLM-test.ipynb`.
+
+Ноутбуки глав рассчитаны на Google Colab (бесплатный T4) или локальный запуск: для локального варианта достаточно скачанных моделей в Ollama и заполненного `.env`.
+
+---
+
 ## Table of Contents - Build a `TinyAgent` from Scratch!
 
 The code examples in this repo are used for you to start building a `TinyAgent` entirely from scratch, using nothing more than LLM calls. You will learn how to create your own Agent that has memory, tools, and autonomy! 
